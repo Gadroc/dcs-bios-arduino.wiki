@@ -1,3 +1,25 @@
+Usage of this layer consists of three parts to your sketches. First is defining your PC Interface object, typicall right after the includes at the top of the sketch.
+
+```c++
+DcsBiosSerialDevice dcsBiosDevice(&Serial);
+```
+
+Second you must call the process() method during each loop in your primary loop.
+
+```c++
+void loop() {
+	dcsBiosDevice.process();
+}
+```
+
+Use the interface object to send messages back to DCS.
+
+```c++
+void sendDcsBiosMessage(const char* msg, const char* arg) {
+  dcsBiosDevice.sendDcsBiosMessage(msg, arg);
+}
+```
+
 # DcsBiosSerialDevice
 This object implements the direct serial protocol.  This protocol is a direct retransmission of the data contained with in the UDP packets from DCS-BIOS.  This is the default protcol used by the original DCS-BIOS arduino library.  Sketches using DcsBiosSerialDevice interface directly with the PC via an RS-232 serial port.
 ## Initialization
