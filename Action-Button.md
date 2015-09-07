@@ -1,4 +1,3 @@
-# ActionButton
 ActionButton monitors a digital input and sends a command with argument to DCS.
 
 ## Direct Input Constructor
